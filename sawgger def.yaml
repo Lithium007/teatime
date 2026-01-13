@@ -1,0 +1,17 @@
+openapi: 3.0.0
+servers:
+  - description: Tea Time API
+    url: https://teatime-hshxcmhgc3bnf0fh.uksouth-01.azurewebsites.net
+info:
+  description: Tea Time API
+  version: "1.0.0"
+  title: Tea Time API
+paths:
+  /api/increment:
+    post:
+      summary: Adds a cuppa to the count
+      operationId: increment
+      description: Adds a cuppa to the count
+      responses:
+        '200':
+          description: item created

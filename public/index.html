@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tea Time!</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        h2 {
+            font-size: 20px;
+        }
+        .value {
+            font-size: 275px;
+            font-weight: bold;
+        }
+        .bodytext {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 id="date"></h2>
+        <div id="value" class="value"></div>
+        <div id="body" class="bodytext">cups of tea (so far...)</div>
+        <div id="yesterday" class="bodytext"></div>
+    </div>
+    <script>
+        // Function to display data
+        async function fetchData() {
+            const response = await fetch('/api/data');
+            const data = await response.json();
+            
+            // Convert date from YYYY-MM-DD to DD/MM/YYYY
+            const dateParts = data.date.split('-');
+            const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+            
+            document.getElementById('date').innerText = formattedDate;
+            document.getElementById('value').innerText = data.value;
+            document.getElementById('yesterday').innerText = `Yesterday you had ${data.yesterdayValue} cups of tea`;
+        }
+        fetchData();
+
+        // Function to set a random background color
+        function setRandomBackgroundColor() {
+            const colors = [
+                '#FFCDD2', '#F8BBD0', '#E1BEE7', '#D1C4E9', '#C5CAE9',
+                '#BBDEFB', '#B3E5FC', '#B2EBF2', '#B2DFDB', '#C8E6C9',
+                '#DCEDC8', '#F0F4C3', '#FFECB3', '#FFE0B2', '#FFCCBC'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomColor;
+        }
+
+        // Call functions on page load
+        fetchData();
+        setRandomBackgroundColor();
+    </script>
+</body>
+</html>
